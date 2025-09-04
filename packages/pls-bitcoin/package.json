@@ -7,8 +7,9 @@
 	"types": "./dist/index.d.ts",
 	"scripts": {
 		"dev": "npm run build -- --watch",
-		"build": "tsup index.ts --format cjs,esm --dts",
-		"test": "echo 'Add test script here'",
+		"build:wasm": "cd wasm && wasm-pack build --target bundler --out-dir ../pkg_wasm",
+		"build": "npm run build:wasm && tsup index.ts --format cjs,esm --dts && cp pkg_wasm/*.wasm dist/",
+		"test": "node test-api.js",
 		"lint": "echo 'Add lint script here'"
 	},
 	"dependencies": {
